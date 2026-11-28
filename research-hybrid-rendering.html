@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Based on Read Only by HTML5 UP (html5up.net), licensed under CCA 3.0. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stream shared 3D Gaussian detail and choose how to render each instance within fixed GPU budgets.">
+  <meta name="theme-color" content="#20322f">
+  <title>Hybrid mesh and Gaussian rendering | Ziang Zhao</title>
+  <link rel="stylesheet" href="assets/css/research.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar" aria-label="Profile and navigation">
+    <a class="name" href="index.html">Ziang Zhao<span>Dexter</span></a>
+    <p class="sidebar-role">Software engineer<br>Computer Science &amp; Physics teacher</p>
+    <nav aria-label="Main navigation">
+      <a href="index.html#one">About</a>
+      <a href="research.html">Research</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="index.html#three">Experience</a>
+      <a href="index.html#education">Education &amp; skills</a>
+      <a href="index.html#four">Contact</a>
+    </nav>
+    <div class="sidebar-bottom"><p>Dongguan, China<br>Guangdong–Hong Kong–Macao<br>Greater Bay Area</p>
+      <a href="assets/cv/ziang-zhao-cv.pdf">Curriculum vitae (PDF) ↗</a>
+      <a href="https://github.com/Dexterzhao">GitHub ↗</a>
+    </div>
+  </aside>
+  <main id="main">
+    <header class="page-header">
+      <a class="back-link" href="research.html">← All research directions</a>
+      <h1>Hybrid mesh and Gaussian rendering</h1>
+      <p class="lead">Stream shared 3D Gaussian detail and choose how to render each instance within fixed GPU budgets.</p>
+    </header>
+
+    <section aria-labelledby="goal">
+      <h2 id="goal">Research goal</h2>
+      <p>Repeated assets such as fences or foliage can share 3D Gaussian detail in memory, but each visible copy still costs GPU time to draw. I want to test whether choosing which detail pages stay in memory alongside each instance's representation and level of detail improves the trade-off between image quality and slow frames.</p>
+    </section>
+
+    <section aria-labelledby="methods">
+      <h2 id="methods">Methods and evaluation</h2>
+      <p>I plan to compare a joint scheduler with independently tuned streaming and level-of-detail policies under the same GPU-time, memory, and upload limits. Tests will vary asset reuse and occlusion along fixed camera paths.</p>
+      <p>I will measure image quality, 99th-percentile GPU time, time spent using mesh fallback, and visible artifacts during switches between meshes and Gaussians.</p>
+    </section>
+
+    <section aria-labelledby="research-plan">
+      <h2 id="research-plan">Research plan</h2>
+      <div class="timeline">
+        <article>
+          <span class="date">First six months</span>
+          <div>
+            <h3>Profile a modular scene</h3>
+            <p>Instrument a scene with reused assets to test whether the timing of detail uploads causes slow frames or visible fallback.</p>
+          </div>
+        </article>
+        <article>
+          <span class="date">After the pilot</span>
+          <div>
+            <h3>Evaluate scheduling or transition improvements</h3>
+            <p>Use the pilot to decide whether to focus on joint scheduling or on more stable transitions and GPU cost prediction. Test the resulting approach on held-out scenes.</p>
+          </div>
+        </article>
+        <article>
+          <span class="date">Later validation</span>
+          <div>
+            <h3>Test deployment</h3>
+            <p>Evaluate the prototype on additional hardware and build an Unreal Engine 5 demonstration with a reproducible benchmark.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© Ziang Zhao · Updated November 2026</span><span>Original template: <a href="https://html5up.net">HTML5 UP</a> · <a href="conference.html">Reading &amp; conference resources</a></span></footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Based on Read Only by HTML5 UP (html5up.net), licensed under CCA 3.0. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Preserve reflectance across viewing distances while keeping materials physically consistent and editable.">
+  <meta name="theme-color" content="#20322f">
+  <title>Footprint-conditioned neural materials | Ziang Zhao</title>
+  <link rel="stylesheet" href="assets/css/research.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar" aria-label="Profile and navigation">
+    <a class="name" href="index.html">Ziang Zhao<span>Dexter</span></a>
+    <p class="sidebar-role">Software engineer<br>Computer Science &amp; Physics teacher</p>
+    <nav aria-label="Main navigation">
+      <a href="index.html#one">About</a>
+      <a href="research.html">Research</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="index.html#three">Experience</a>
+      <a href="index.html#education">Education &amp; skills</a>
+      <a href="index.html#four">Contact</a>
+    </nav>
+    <div class="sidebar-bottom"><p>Dongguan, China<br>Guangdong–Hong Kong–Macao<br>Greater Bay Area</p>
+      <a href="assets/cv/ziang-zhao-cv.pdf">Curriculum vitae (PDF) ↗</a>
+      <a href="https://github.com/Dexterzhao">GitHub ↗</a>
+    </div>
+  </aside>
+  <main id="main">
+    <header class="page-header">
+      <a class="back-link" href="research.html">← All research directions</a>
+      <h1>Footprint-conditioned neural materials</h1>
+      <p class="lead">Preserve reflectance across viewing distances while keeping materials physically consistent and editable.</p>
+    </header>
+
+    <section aria-labelledby="goal">
+      <h2 id="goal">Research goal</h2>
+      <p>At a distance, a single pixel can cover both a polished scratch and the rough coating around it. Averaging their roughness can blur or lose the distinct highlights. I want to test whether a small neural decoder can represent the reflectance over that pixel's footprint with a few analytic lobes, while preserving reciprocity and keeping reflected energy within a physical bound.</p>
+    </section>
+
+    <section aria-labelledby="methods">
+      <h2 id="methods">Methods and evaluation</h2>
+      <p>I plan to compare the decoder with directly filtered lobe weights and per-level lobe fits at matched memory and shader costs. Tests under new lighting and camera motion will assess appearance and temporal stability. I will also test which bounded color and roughness edits can be applied without re-encoding the material.</p>
+    </section>
+
+    <section aria-labelledby="research-plan">
+      <h2 id="research-plan">Research plan</h2>
+      <div class="timeline">
+        <article>
+          <span class="date">First six months</span>
+          <div>
+            <h3>Measure the filtering baseline</h3>
+            <p>Build reference material swatches and measure the error left by directly filtering lobe weights, especially across material boundaries and at grazing angles.</p>
+          </div>
+        </article>
+        <article>
+          <span class="date">After the pilot</span>
+          <div>
+            <h3>Choose where to test adaptive lobes</h3>
+            <p>Evaluate adaptive lobes on held-out materials where direct filtering struggles. If direct filtering performs well on flat surfaces, shift the study toward variation in surface normals.</p>
+          </div>
+        </article>
+        <article>
+          <span class="date">Later validation</span>
+          <div>
+            <h3>Test the shader in an engine</h3>
+            <p>Check portability on additional hardware, build an Unreal Engine 5 material demonstration, and prepare a portable shader and reproducible benchmark.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© Ziang Zhao · Updated November 2026</span><span>Original template: <a href="https://html5up.net">HTML5 UP</a> · <a href="conference.html">Reading &amp; conference resources</a></span></footer>
+</body>
+</html>

@@ -16,7 +16,7 @@
     <p class="sidebar-role">Software engineer<br>Computer Science &amp; Physics teacher</p>
     <nav aria-label="Main navigation">
       <a href="index.html#one">About</a>
-      <a href="index.html#two">Research</a>
+      <a href="research.html">Research</a>
       <a href="index.html#publications">Publications</a>
       <a href="index.html#three">Experience</a>
       <a href="index.html#education">Education &amp; skills</a>
@@ -27,7 +27,17 @@
       <a href="https://github.com/Dexterzhao">GitHub ↗</a>
     </div>
   </aside>
-  <main id="main"><header class="page-header"><a class="back-link" href="index.html">← Back to home</a><h1>Reading and conference resources</h1><p class="lead">Resources for studying computer graphics, with an archive of earlier conference interests.</p></header><section><h2>Terrain generation reference</h2><p>Alexander Goslin, <cite>InfiniteDiffusion: Bridging Learned Fidelity and Procedural Utility for Open-World Terrain Generation</cite>, SIGGRAPH 2026.</p><div class="inline-links"><a href="https://arxiv.org/abs/2512.08309">Paper ↗</a><a href="https://github.com/xandergos/terrain-diffusion">Author's code ↗</a><a href="research.html#terrain-study">My terrain study notes →</a></div></section><section><h2>Earlier interests: archived resources</h2><p>This conference list comes from the 2019 version of my homepage and reflects my earlier interests in data management and machine learning. Links are preserved for historical reference; they are not a current calendar or a list of submission deadlines.</p><details><summary>Open the 2019 conference archive</summary><p><a href="http://www.kdd.org/kdd2019">ACM SIGKDD Conference ON Knowledge Discovery and Data Mining(KDD)</a></p>
+  <main id="main"><header class="page-header"><a class="back-link" href="index.html">← Back to home</a><h1>Reading and conference resources</h1><p class="lead">Resources for studying computer graphics, with an archive of earlier conference interests.</p></header>
+    <section aria-labelledby="graphics-topics-title"><h2 id="graphics-topics-title">Rendering and 3D assets</h2>
+      <p>My broader interests are real-time rendering and generated 3D content for game engines. The following topics guide my paper reading and planned implementation work.</p>
+      <dl class="skills">
+        <dt>Rendering systems</dt><dd>Physically based shading, image-based lighting, shadowing, global illumination, and temporal reconstruction. Questions include how changes in visibility, sampling, or scene detail affect GPU time and temporal artifacts.</dd>
+        <dt>GPU and engine architecture</dt><dd>HLSL and compute shaders, GPU-driven culling, level of detail, render graphs, memory bandwidth, and synchronization. UE5 topics of interest include Nanite, Lumen, Virtual Shadow Maps, and temporal super resolution; My focus is on understanding their design.</dd>
+        <dt>Neural representations</dt><dd>NeRF, 3D Gaussian Splatting, meshes, and signed distance fields. I am interested in comparing memory and rendering cost, local editing, relighting, and conversion to representations that an engine can use.</dd>
+        <dt>Generated game assets</dt><dd>Geometry and material generation together with topology, UVs, normals, LODs, and collision. A planned comparison is to evaluate generated and manually prepared assets under the same scene, camera, and rendering settings, measuring asset defects, visual quality, and frame time separately.</dd>
+      </dl>
+    </section>
+    <section><h2>Terrain generation reference</h2><p>Alexander Goslin, <cite>InfiniteDiffusion: Bridging Learned Fidelity and Procedural Utility for Open-World Terrain Generation</cite>, SIGGRAPH 2026.</p><div class="inline-links"><a href="https://arxiv.org/abs/2512.08309">Paper ↗</a><a href="https://github.com/xandergos/terrain-diffusion">Author's code ↗</a><a href="research-terrain.html">My terrain study notes →</a></div></section><section><h2>Earlier interests: archived resources</h2><p>This conference list comes from the 2019 version of my homepage and reflects my earlier interests in data management and machine learning. Links are preserved for historical reference; they are not a current calendar or a list of submission deadlines.</p><details><summary>Open the 2019 conference archive</summary><p><a href="http://www.kdd.org/kdd2019">ACM SIGKDD Conference ON Knowledge Discovery and Data Mining(KDD)</a></p>
 										<p><a href="https://www2019.thewebconf.org/">International World Wide Web Conferences(WWW)</a></p>
 										<p><a href="http://www.wsdm-conference.org/2019/">ACM International Conference on Web Search and Data Mining(WSDM)</a></p>
 										<p><a href="http://www.cikmconference.org/">The Conference on Information and Knowledge Management(CIKM)</a></p>
