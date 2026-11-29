@@ -36,40 +36,109 @@
 
     <section aria-labelledby="goal">
       <h2 id="goal">Research goal</h2>
-      <p>Repeated assets such as fences or foliage can share 3D Gaussian detail in memory, but each visible copy still costs GPU time to draw. I want to test whether choosing which detail pages stay in memory alongside each instance's representation and level of detail improves the trade-off between image quality and slow frames.</p>
+      <p>A turn around a corner can reveal many copies of the same fence or lattice. Uploading one page of 3D Gaussian detail makes it available to all copies. Each visible instance still spends GPU time on projection, sorting, and compositing. I want to test whether choosing which pages to keep in GPU memory alongside each instance's representation and level of detail (LOD) can reduce slow frames while preserving image quality.</p>
+    </section>
+
+    <section aria-labelledby="status-title">
+      <h2 id="status-title">Hybrid rendering study</h2>
+      <p>This is a proposed rendering study for static, rigidly placed modules with known instance identities. Each module has a textured mesh proxy and a hierarchy of Gaussian detail aligned in the same local coordinate system. The core scenes use lighting compatible with the captured appearance of those assets. The scheduler, benchmark, and Unreal Engine 5 demonstration are planned outputs.</p>
+    </section>
+
+    <section aria-labelledby="questions-title">
+      <h2 id="questions-title">Hybrid rendering research questions</h2>
+      <ol class="questions">
+        <li><strong>Page residency and per-instance detail.</strong> Under the same memory, upload, and drawing budgets, can a joint policy lower 99th-percentile module GPU time at comparable image quality?</li>
+        <li><strong>Representation switches and fallback.</strong> Can depth-aware transitions reduce visible popping, ghosting, and holes when a module switches between its mesh proxy and Gaussian detail?</li>
+        <li><strong>Asset and hardware fit.</strong> How do template reuse, screen coverage, occlusion, and hardware change the trade-off between a hybrid renderer and mesh-based options?</li>
+      </ol>
     </section>
 
     <section aria-labelledby="methods">
-      <h2 id="methods">Methods and evaluation</h2>
-      <p>I plan to compare a joint scheduler with independently tuned streaming and level-of-detail policies under the same GPU-time, memory, and upload limits. Tests will vary asset reuse and occlusion along fixed camera paths.</p>
-      <p>I will measure image quality, 99th-percentile GPU time, time spent using mesh fallback, and visible artifacts during switches between meshes and Gaussians.</p>
+      <h2 id="methods">Planned hybrid rendering experiments</h2>
+      <article class="experiment">
+        <span class="experiment-number">01</span>
+        <div>
+          <h3>Build reference assets and independent baselines</h3>
+          <p><strong>Question.</strong> Which rendering and paging costs can be reproduced on a controlled modular scene?</p>
+          <p><strong>Experiment.</strong> Start with synthetic lattices, chain-link panels, and vines. Add captured assets such as woven baskets and ferns where alignment is reliable. Compare visibility-driven least-recently-used paging with a separately tuned paging policy. Both use the same budget-capped LOD selector, renderer, visibility data, and page layout.</p>
+          <p><strong>Measure.</strong> Time mesh draws, splat projection, sorting, and compositing with GPU timestamp queries. Log page requests, completion, peak resident memory, and fallback duration. Use matched synthetic renders and held-out capture photographs where available.</p>
+          <p><strong>Deliverable.</strong> A standalone renderer with reference scenes, fixed camera paths, and replayable timing and residency traces.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <span class="experiment-number">02</span>
+        <div>
+          <h3>Diagnose the effect of page readiness</h3>
+          <p><strong>Question.</strong> Does late page availability explain enough slow frames or visible loss of detail to justify joint scheduling?</p>
+          <p><strong>Experiment.</strong> Replay the same camera path and page requests with observed upload completion times and with eligible pages made ready earlier. Preserve the page pool size, page dependencies, and drawing budget. Keep measured uploads for the main policy comparison.</p>
+          <p><strong>Measure.</strong> Count how many previously over-budget frames recover, how far remaining frames exceed the budget, and how fallback duration and affected-region image error change.</p>
+          <p><strong>Deliverable.</strong> A six-month pilot with a decision rule. If earlier readiness recovers fewer than a provisional 25% of overruns and yields little local image improvement, prioritize transitions and GPU cost prediction. Calibrate the local quality threshold on pilot clips.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <span class="experiment-number">03</span>
+        <div>
+          <h3>Coordinate uploads and per-instance draws</h3>
+          <p><strong>Question.</strong> Can a scheduler predict which instances will benefit from a shared page once it arrives?</p>
+          <p><strong>Experiment.</strong> Rank upgrades by estimated image benefit and drawing cost. Estimate page arrival from queued transfers and the upload cap. Score the upgrades that fit the drawing budget over the next few frames, accounting for screen overlap and the cost of any evictions. Permit a Gaussian level only once its pages and dependencies are ready.</p>
+          <p><strong>Measure.</strong> Compare with the strongest independent policy under matched budgets. Compare additive and tile-aware GPU cost estimates in crowded views, and check small recorded cases against an exact solution under the same simplified cost model.</p>
+          <p><strong>Deliverable.</strong> A joint scheduler and a breakdown of allocation errors, GPU cost prediction errors, and the contribution of shared pages.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <span class="experiment-number">04</span>
+        <div>
+          <h3>Test transitions and mesh fallback</h3>
+          <p><strong>Question.</strong> Which switching policy limits artifacts when detail becomes available or is evicted?</p>
+          <p><strong>Experiment.</strong> Compare hard switches, hysteresis, and short blends conditioned on depth agreement. Charge both representations to the budget during a blend. If finer pages are missing, use an available coarser level that fits or fall back to the mesh proxy. Run scripted camera moves past thin structures and foreground occluders.</p>
+          <p><strong>Measure.</strong> Track image error around each switch, ghosting, double coverage, temporary holes, fallback duration, and the GPU time and memory spent on blends.</p>
+          <p><strong>Deliverable.</strong> A transition policy with paired clips and logs showing when blending is useful and what it costs.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <span class="experiment-number">05</span>
+        <div>
+          <h3>Evaluate reuse, occlusion &amp; GPU budgets</h3>
+          <p><strong>Question.</strong> Where does coordination improve the trade-off between appearance and slow frames?</p>
+          <p><strong>Experiment.</strong> Hold out layouts with 1, 4, 16, and 64 placements per template. Vary screen overlap and occlusion separately. Replay first visits, fast turns, revisits, and warm-cache loops. Start desktop calibration at 1920 × 1080 and 60 Hz with a 6 ms module budget, a 1 GB page pool, and at most 2 MB of new uploads per frame.</p>
+          <p><strong>Measure.</strong> Report p95 and p99 module and full-frame GPU times, missed budgets, resident bytes, and upload traffic. Pair ColorVideoVDP scores with local image error on time-aligned clips. The provisional target for high-reuse scenes near the budget is a 20% reduction in module p99 with a quality loss of at most 0.1 just-objectionable differences (JOD). Freeze the thresholds after calibration and estimate uncertainty across whole scenes or paths.</p>
+          <p><strong>Deliverable.</strong> Quality-versus-time curves showing the effect of reuse, occlusion, and memory pressure, with hardware and settings recorded for each run.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <span class="experiment-number">06</span>
+        <div>
+          <h3>Compare deployment options in Unreal Engine 5</h3>
+          <p><strong>Question.</strong> Which game assets justify the extra preparation and runtime cost of a Gaussian representation?</p>
+          <p><strong>Experiment.</strong> Test a representative scene against conventional meshes, alpha-tested cards, and Nanite with virtual texturing where applicable. Keep camera paths, lighting, and resolution fixed. Check portability on a second device, using integrated graphics if the mobile prototype cannot support the required comparisons.</p>
+          <p><strong>Measure.</strong> Compare visual quality, GPU time, memory, and asset preparation effort. Record which thin, partially transparent, or view-dependent assets benefit from the hybrid path.</p>
+          <p><strong>Deliverable.</strong> A small engine demonstration and a benchmark with redistributable assets, camera paths, configurations, and measurement scripts.</p>
+        </div>
+      </article>
     </section>
 
     <section aria-labelledby="research-plan">
-      <h2 id="research-plan">Research plan</h2>
-      <div class="timeline">
-        <article>
-          <span class="date">First six months</span>
-          <div>
-            <h3>Profile a modular scene</h3>
-            <p>Instrument a scene with reused assets to test whether the timing of detail uploads causes slow frames or visible fallback.</p>
-          </div>
-        </article>
-        <article>
-          <span class="date">After the pilot</span>
-          <div>
-            <h3>Evaluate scheduling or transition improvements</h3>
-            <p>Use the pilot to decide whether to focus on joint scheduling or on more stable transitions and GPU cost prediction. Test the resulting approach on held-out scenes.</p>
-          </div>
-        </article>
-        <article>
-          <span class="date">Later validation</span>
-          <div>
-            <h3>Test deployment</h3>
-            <p>Evaluate the prototype on additional hardware and build an Unreal Engine 5 demonstration with a reproducible benchmark.</p>
-          </div>
-        </article>
+      <h2 id="research-plan">Hybrid rendering implementation plan</h2>
+      <p>The stages follow the proposed evaluation sequence. Hardware targets and acceptance thresholds will be calibrated on the pilot before held-out testing.</p>
+      <div class="table-scroll" role="region" aria-label="Planned hybrid rendering research milestones" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Phase</th><th scope="col">Planned output</th><th scope="col">Gate to proceed</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Stage 1<br>Baseline</th><td>Build aligned modules, the renderer, independent policies, and the profiling harness.</td><td>Replay the same scene and trace GPU work, uploads, and fallback.</td></tr>
+            <tr><th scope="row">Stage 2<br>Six-month pilot</th><td>Replay observed and earlier page completion schedules and calibrate the evaluation limits.</td><td>Use frame overruns and local image recovery to choose joint scheduling or a focus on transitions and cost prediction.</td></tr>
+            <tr><th scope="row">Stage 3<br>Held-out evaluation</th><td>Test the selected method against the independent controls across reuse and occlusion regimes.</td><td>Report paired quality and GPU-time changes and identify cases where the method loses its benefit.</td></tr>
+            <tr><th scope="row">Stage 4<br>Engine prototype</th><td>Validate a representative UE5 scene and a secondary device, and package the benchmark.</td><td>Report portability and the quality, time, and memory trade-offs against mesh options.</td></tr>
+            <tr><th scope="row">Later extensions</th><td>Explore lighting changes across placements after the core comparison.</td><td>Use the core results to choose asset families for a controlled relighting study.</td></tr>
+          </tbody>
+        </table>
       </div>
+      <p><strong>First practical experiment.</strong> Place repeated lattice panels around a corner, replay one fixed camera turn, and collect page completion times, module GPU timings, and visible fallback with the independent baseline.</p>
+    </section>
+
+    <section aria-labelledby="engineering-title">
+      <h2 id="engineering-title">Related engineering experience</h2>
+      <p>At NetEase I developed dungeon gameplay and character appearance and equipment systems for <cite>Condor Heroes</cite> using UE4, C++, and Python. At vivo I designed mobile game performance tests and built test automation. My work with Linux profiling and simulated clients also informs how I plan to build repeatable camera workloads and diagnose slow GPU frames.</p>
+      <div class="actions"><a class="button" href="mailto:zhaoziang88@qq.com">Email</a><a href="index.html#three">Work experience →</a></div>
     </section>
   </main>
   <footer class="site-footer"><span>© Ziang Zhao · Updated November 2026</span><span>Original template: <a href="https://html5up.net">HTML5 UP</a> · <a href="conference.html">Reading &amp; conference resources</a></span></footer>

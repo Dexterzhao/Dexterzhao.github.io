@@ -36,39 +36,109 @@
 
     <section aria-labelledby="goal">
       <h2 id="goal">Research goal</h2>
-      <p>At a distance, a single pixel can cover both a polished scratch and the rough coating around it. Averaging their roughness can blur or lose the distinct highlights. I want to test whether a small neural decoder can represent the reflectance over that pixel's footprint with a few analytic lobes, while preserving reciprocity and keeping reflected energy within a physical bound.</p>
+      <p>At a distance, one pixel can cover both a polished scratch and the rough coating around it. Averaging the roughness before shading can lose the narrow highlight and distort the broader reflection. I want to test whether a small neural decoder can predict a few analytic reflectance lobes for the area covered by the pixel, preserving both highlights within a real-time shader budget.</p>
+    </section>
+
+    <section aria-labelledby="status-title">
+      <h2 id="status-title">Neural materials study</h2>
+      <p>This is a proposed study of opaque, isotropic materials such as decals and worn coatings. The initial reference uses a common surface normal and approximately uniform incident lighting and visibility across each footprint. The pilot will establish when directly filtered lobe weights are sufficient and where an adaptive decoder could improve appearance at the same storage and shader cost.</p>
+    </section>
+
+    <section aria-labelledby="questions-title">
+      <h2 id="questions-title">Neural materials research questions</h2>
+      <ol class="questions">
+        <li><strong>Appearance across viewing distances.</strong> When do adaptive lobes preserve highlights and temporal stability better than directly filtered lobe weights or per-level fits at matched memory and material-pass time?</li>
+        <li><strong>Physical consistency in the shader.</strong> What accuracy does the model give up to preserve reciprocity and bound reflected energy, and how well do those properties survive compression and finite precision?</li>
+        <li><strong>Artist edits.</strong> Which bounded edits can an artist preview without re-encoding, and how closely does the resulting appearance match an edit to the original high-resolution material?</li>
+      </ol>
     </section>
 
     <section aria-labelledby="methods">
-      <h2 id="methods">Methods and evaluation</h2>
-      <p>I plan to compare the decoder with directly filtered lobe weights and per-level lobe fits at matched memory and shader costs. Tests under new lighting and camera motion will assess appearance and temporal stability. I will also test which bounded color and roughness edits can be applied without re-encoding the material.</p>
+      <h2 id="methods">Planned neural materials experiments</h2>
+      <article class="experiment">
+        <span class="experiment-number">01</span>
+        <div>
+          <h3>Build footprint references and material swatches</h3>
+          <p><strong>Question.</strong> What reflectance should a shader reproduce when one pixel spans materials with different roughness?</p>
+          <p><strong>Experiment.</strong> Average the high-resolution bidirectional reflectance distribution function (BRDF) using an elliptical footprint derived from screen-to-texture derivatives. Check the result against supersampled renders. Begin with about 40 synthetic swatches and a source-traceable subset of MatSynth, keeping derived blends with their source families.</p>
+          <p><strong>Measure.</strong> Check reference convergence and quantify error near layer boundaries, narrow specular peaks, and grazing angles. Use offline renders of selected scenes to probe the effect of visibility and lighting changes across a footprint.</p>
+          <p><strong>Deliverable.</strong> A reference evaluator, rendered swatches, and documented splits that hold out material families, lighting, and camera paths.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <span class="experiment-number">02</span>
+        <div>
+          <h3>Establish what direct filtering can achieve</h3>
+          <p><strong>Question.</strong> How much visible error remains when the shader filters lobe weights directly?</p>
+          <p><strong>Experiment.</strong> Compare ordinary physically based rendering (PBR) mipmaps with directly filtered dictionaries of 4, 8, and 16 lobes, using both uncompressed references and compressed runtime variants. With a shared fixed lobe basis and the same footprint kernel, averaging the uncompressed weights reproduces the reflectance average exactly for materials expressed in that basis.</p>
+          <p><strong>Measure.</strong> Test the swatches and about 50 pilot materials. Check whole-image ColorVideoVDP scores and local highlight-energy error at boundaries and grazing angles for methods that meet the pilot memory and GPU targets. Record quality separately when a control needs a larger budget.</p>
+          <p><strong>Deliverable.</strong> A six-month pilot that determines the next study. If a direct filter meets both quality checks on at least 80% of pilot materials within budget, prioritize normal variation. Otherwise, test adaptive lobes where the pilot exposes measurable errors.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <span class="experiment-number">03</span>
+        <div>
+          <h3>Compare footprint-conditioned adaptive lobes</h3>
+          <p><strong>Question.</strong> Can a few adaptive lobes capture reflectance across footprint sizes and shapes within the same shader and storage limits?</p>
+          <p><strong>Experiment.</strong> Train a small decoder using a mipmapped latent texture, footprint area, and elongation. Predict up to three Lambertian or isotropic Smith–GGX lobes. Compare with fixed dictionaries and with fits that store the same lobe count at discrete mip levels, using a common analytic lobe family and reference kernel.</p>
+          <p><strong>Measure.</strong> Report linear HDR error, highlight width and energy, and temporal error along held-out camera paths under new lighting. Pair local observations with ColorVideoVDP scores and compare quality at measured shader-time and memory budgets.</p>
+          <p><strong>Deliverable.</strong> A quality-versus-cost comparison that isolates the effects of basis size, interpolation across footprints, and compression.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <span class="experiment-number">04</span>
+        <div>
+          <h3>Verify reciprocity and reflected energy</h3>
+          <p><strong>Question.</strong> How much accuracy do physical restrictions cost, and do they survive deployment in a quantized shader?</p>
+          <p><strong>Experiment.</strong> At a fixed position and footprint, mix reciprocal, energy-bounded lobes with nonnegative weights that sum to one and are independent of light and view direction. Compare the analytic evaluator and the deployed shader against a similarly sized unconstrained decoder.</p>
+          <p><strong>Measure.</strong> Swap incident and outgoing directions to measure reciprocity error. Integrate the outgoing response across the hemisphere for a range of incident angles, and check reflected energy under uniform illumination. The provisional shader tolerances are relative reciprocity error below 10<sup>−5</sup> and hemispherical reflectance at most 1 + 10<sup>−3</sup> per channel. Record shader time, memory, and image quality alongside these errors.</p>
+          <p><strong>Deliverable.</strong> A validation report for the fixed-normal model, with separate validation across incident directions if the study extends to varying normals.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <span class="experiment-number">05</span>
+        <div>
+          <h3>Test material edits against authored references</h3>
+          <p><strong>Question.</strong> Can an artist preview a layer edit across viewing distances using the existing material encoding?</p>
+          <p><strong>Experiment.</strong> Expose bounded color and roughness changes for declared layers as decoder inputs. Apply the same changes to the high-resolution source for reference. Test bounded attenuation of a designated lobe in the shader and time re-encoding when the wear mask or its layout changes.</p>
+          <p><strong>Measure.</strong> Compare the rendered before-and-after radiance change with the reference over affected pixels in linear HDR. Test held-out masks, lighting, and edit settings, and record the encoding steps and cost for each method.</p>
+          <p><strong>Deliverable.</strong> An edit interface and paired examples showing how coating color, roughness, and wear-mask changes look up close and at a distance.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <span class="experiment-number">06</span>
+        <div>
+          <h3>Profile a portable shader and UE5 material pass</h3>
+          <p><strong>Question.</strong> Can the material fit the deployment budget and maintain its appearance across GPUs?</p>
+          <p><strong>Experiment.</strong> Profile the standalone shader before integrating a representative asset into Unreal Engine 5 and testing a second GPU vendor. Start calibration at native 1920 × 1080 with one directional light on an RTX 4060-class GPU. The provisional targets are at most 0.3 ms of additional full-screen shading over the same PBR path and about 4 resident bytes per base texel, including mip levels.</p>
+          <p><strong>Measure.</strong> Report total and incremental material-pass GPU time, including texture fetches, decoding, and lobe evaluation. Count all resident material and decoder data and report shared decoder storage both in total and amortized per material.</p>
+          <p><strong>Deliverable.</strong> A portable shader, an authored-asset conversion example in UE5, and a reproducible benchmark with configurations and redistributable assets.</p>
+        </div>
+      </article>
     </section>
 
     <section aria-labelledby="research-plan">
-      <h2 id="research-plan">Research plan</h2>
-      <div class="timeline">
-        <article>
-          <span class="date">First six months</span>
-          <div>
-            <h3>Measure the filtering baseline</h3>
-            <p>Build reference material swatches and measure the error left by directly filtering lobe weights, especially across material boundaries and at grazing angles.</p>
-          </div>
-        </article>
-        <article>
-          <span class="date">After the pilot</span>
-          <div>
-            <h3>Choose where to test adaptive lobes</h3>
-            <p>Evaluate adaptive lobes on held-out materials where direct filtering struggles. If direct filtering performs well on flat surfaces, shift the study toward variation in surface normals.</p>
-          </div>
-        </article>
-        <article>
-          <span class="date">Later validation</span>
-          <div>
-            <h3>Test the shader in an engine</h3>
-            <p>Check portability on additional hardware, build an Unreal Engine 5 material demonstration, and prepare a portable shader and reproducible benchmark.</p>
-          </div>
-        </article>
+      <h2 id="research-plan">Neural materials implementation plan</h2>
+      <p>The stages follow the proposed evaluation sequence. Freeze material splits, local and whole-image quality thresholds, and budget settings after the pilot.</p>
+      <div class="table-scroll" role="region" aria-label="Planned neural materials research milestones" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Phase</th><th scope="col">Planned output</th><th scope="col">Gate to proceed</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Stage 1<br>Baseline</th><td>Build reference swatches, the footprint integrator, ordinary mipmaps, and direct lobe-weight filters.</td><td>Check the reference against supersampling and reproduce measurements with fixed views and lighting.</td></tr>
+            <tr><th scope="row">Stage 2<br>Six-month pilot</th><td>Measure image quality and local highlight error under the initial runtime budgets.</td><td>Use the pilot thresholds to choose adaptive lobes on fixed-normal materials or prioritize normal variation.</td></tr>
+            <tr><th scope="row">Stage 3<br>Held-out evaluation</th><td>Evaluate the selected approach and the edit interface against reference renders and matched baselines.</td><td>Report quality, cost, physical diagnostics, and the edits that require a new encoding.</td></tr>
+            <tr><th scope="row">Stage 4<br>Engine prototype</th><td>Validate the shader on a second GPU and integrate a representative asset into UE5.</td><td>Record shader time and storage with the asset conversion workflow and release reproducible settings.</td></tr>
+            <tr><th scope="row">Later extensions</th><td>Explore calibrated material capture after the authored-material experiments.</td><td>Use known geometry and measured lighting, with held-out light and viewing directions.</td></tr>
+          </tbody>
+        </table>
       </div>
+      <p><strong>First practical experiment.</strong> Render one synthetic swatch with a polished scratch over a rough coating. Use a camera pullback and a grazing-angle sweep to compare ordinary mipmaps and directly filtered weights against footprint-integrated reflectance, measuring highlight energy and shader time.</p>
+    </section>
+
+    <section aria-labelledby="engineering-title">
+      <h2 id="engineering-title">Related engineering experience</h2>
+      <p>At NetEase I implemented character appearance and equipment systems for <cite>Condor Heroes</cite>, a UE4 project. That work motivates the focus on edits that stay recognizable as the view changes. My experience building mobile game test frameworks at vivo informs the plan to compare material output and shader timing on repeatable camera paths across devices.</p>
+      <div class="actions"><a class="button" href="mailto:zhaoziang88@qq.com">Email</a><a href="index.html#three">Work experience →</a></div>
     </section>
   </main>
   <footer class="site-footer"><span>© Ziang Zhao · Updated November 2026</span><span>Original template: <a href="https://html5up.net">HTML5 UP</a> · <a href="conference.html">Reading &amp; conference resources</a></span></footer>
