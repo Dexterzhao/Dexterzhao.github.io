@@ -43,10 +43,21 @@ main>.hero{padding-top:36px}
 .button{display:inline-block;padding:13px 22px;background:var(--green);color:white;border:1px solid var(--green);text-decoration:none;font-size:16px;font-weight:600}
 .button:hover{background:#153c34;color:white}
 .text-link{font-size:16px}
-.research-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin:0;padding:0;list-style:none}
+.research-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,2vw,20px);margin:0;padding:0;list-style:none}
 .research-grid>li{max-width:none}
-.research-card{display:grid;grid-template-columns:minmax(0,1fr) min(34%,320px);align-items:center;gap:24px;padding:24px;border:1px solid var(--rule);border-top:3px solid var(--green);background:var(--wash);color:var(--ink);text-decoration:none}
-.research-card>img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+.research-card{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) min(34%,296px);
+  align-items:center;
+  gap:clamp(16px,2vw,24px);
+  padding:clamp(16px,2vw,24px);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--green);
+  background:var(--wash);
+  color:var(--ink);
+  text-decoration:none;
+}
+.research-card>img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
 .research-card h2{margin-bottom:14px;color:var(--green);font-size:clamp(1.3rem,2vw,1.6rem);line-height:1.25;text-decoration:underline;text-decoration-thickness:1px}
 .research-card p{margin:0;font-size:18px;line-height:1.65}
 .research-card:hover,.research-card:focus-visible{border-color:var(--green);color:var(--ink)}
@@ -98,7 +109,7 @@ tbody th{font-weight:600;min-width:130px}
 .skip-link:focus{top:10px}
 @media(min-width:1500px){main{max-width:1360px}}
 @media(max-width:1100px){:root{--sidebar:225px}.sidebar{padding:36px 24px}.timeline>article{grid-template-columns:1fr;gap:10px}.lead{font-size:22px}}
-@media(max-width:760px){html{scroll-padding-top:16px}.sidebar{position:static;width:auto;padding:25px 24px;display:block;border-right:0;border-bottom:1px solid var(--rule)}.name{font-size:26px}.name span{display:inline;margin-left:18px;font-size:11px}.sidebar-role{margin:14px 0;font-size:15px}.sidebar-role br{display:initial}nav{flex-direction:row;flex-wrap:wrap;gap:2px 18px}nav a{font-size:15px;padding:6px 0}.sidebar-bottom{display:none}main{margin:0;padding:0 24px}main>section,main>.page-header{padding:44px 0}main>.hero{padding-top:25px}.motto{padding:20px;margin-bottom:34px}.motto-attribution{font-size:15px}h1{font-size:2.2rem}h2{font-size:1.65rem}.lead{font-size:20px}body{font-size:18px}.experiment p{font-size:18px}.research-grid{gap:16px}.research-card{gap:16px;padding:20px}.project{padding:20px}.skills{grid-template-columns:1fr;gap:8px}.skills dd{margin-bottom:14px}.site-footer{margin:0;padding:26px 24px}.experiment{grid-template-columns:1fr;gap:6px}.experiment-number{font-size:20px}.photo-grid img{height:110px}.actions{gap:18px}.callout{padding-left:18px}}
+@media(max-width:760px){html{scroll-padding-top:16px}.sidebar{position:static;width:auto;padding:25px 24px;display:block;border-right:0;border-bottom:1px solid var(--rule)}.name{font-size:26px}.name span{display:inline;margin-left:18px;font-size:11px}.sidebar-role{margin:14px 0;font-size:15px}.sidebar-role br{display:initial}nav{flex-direction:row;flex-wrap:wrap;gap:2px 18px}nav a{font-size:15px;padding:6px 0}.sidebar-bottom{display:none}main{margin:0;padding:0 24px}main>section,main>.page-header{padding:44px 0}main>.hero{padding-top:25px}.motto{padding:20px;margin-bottom:34px}.motto-attribution{font-size:15px}h1{font-size:2.2rem}h2{font-size:1.65rem}.lead{font-size:20px}body{font-size:18px}.experiment p{font-size:18px}.project{padding:20px}.skills{grid-template-columns:1fr;gap:8px}.skills dd{margin-bottom:14px}.site-footer{margin:0;padding:26px 24px}.experiment{grid-template-columns:1fr;gap:6px}.experiment-number{font-size:20px}.photo-grid img{height:110px}.actions{gap:18px}.callout{padding-left:18px}}
 @media(max-width:600px){.research-card{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.sidebar,.site-footer,.skip-link,.actions{display:none}body{background:white;font-size:11pt}main{margin:0;padding:0;max-width:none}main>section,main>.page-header{padding:20px 0}h1{font-size:30pt}h2{font-size:24pt}.experiment,article{break-inside:avoid}a{color:inherit}.table-scroll{overflow:visible}table{min-width:0}}
