@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Based on Read Only by HTML5 UP (html5up.net), licensed under CCA 3.0. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A proposed study combining language-model agents and calibrated human motor models to evaluate and improve immersive interaction.">
+  <meta name="theme-color" content="#20322f">
+  <title>Grounded virtual users for XR | Ziang Zhao</title>
+  <link rel="stylesheet" href="assets/css/research.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar" aria-label="Profile and navigation">
+    <a class="name" href="index.html">Ziang Zhao<span>Dexter</span></a>
+    <p class="sidebar-role">Software engineer<br>Computer Science &amp; Physics teacher</p>
+    <nav aria-label="Main navigation">
+      <a href="index.html#one">About</a>
+      <a href="research.html">Research</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="index.html#three">Experience</a>
+      <a href="index.html#education">Education &amp; skills</a>
+      <a href="index.html#four">Contact</a>
+    </nav>
+    <div class="sidebar-bottom"><p>Dongguan, China<br>Guangdong–Hong Kong–Macao<br>Greater Bay Area</p>
+      <a href="assets/cv/ziang-zhao-cv.pdf">Curriculum vitae (PDF) ↗</a>
+      <a href="https://github.com/Dexterzhao">GitHub ↗</a>
+    </div>
+  </aside>
+  <main id="main">
+    <header class="page-header">
+      <a class="back-link" href="research.html">← All research directions</a>
+      <h1>Grounded virtual users for XR</h1>
+      <p class="lead">I propose to combine language-model planning with calibrated models of human movement to evaluate and improve interaction in extended reality (XR), including virtual and mixed reality.</p>
+    </header>
+
+    <section aria-labelledby="goal">
+      <h2 id="goal">Research goal</h2>
+      <p>In an immersive interface, selecting a small target can take longer and lead to more misses as system latency, input technique, or visual feedback changes. I want to test when simulated users can reproduce these effects and help identify usability problems early in design.</p>
+      <p>A language or vision-language model would choose the next subgoal in a task. A motor model trained with reinforcement learning and calibrated on human data would carry it out using controller, hand, or gaze input. The motor model would account for perceptual delay, movement variability, and effort, then return movement time, misses, and estimated effort to the planner. Human participants and virtual users would use the same Unity applications and logging.</p>
+    </section>
+
+    <section aria-labelledby="studies">
+      <h2 id="studies">Planned studies</h2>
+      <ol class="questions">
+        <li><strong>Calibrate and validate the motor model.</strong> Compare controller ray-casting, bare-hand touch, and gaze selection. Test on held-out conditions whether the model reproduces how people adjust their speed and accuracy as latency changes or the gaze cursor is hidden.</li>
+        <li><strong>Evaluate multi-step XR tasks.</strong> Compare grounded virtual users, language-model-only agents, and motor models with scripted plans against human think-aloud sessions. Use tasks such as exploring a VR museum, editing text in VR, and arranging windows in mixed reality. Compare task times, errors, usability findings, and ratings.</li>
+        <li><strong>Tune hands-free gaze selection.</strong> Use simulation to tune how long users must look at a target to select it, along with cursor and highlight feedback. In a follow-up human study, compare the simulation-tuned design with default settings and a design tuned using participant performance. Measure selection throughput, error rate, and participant time used for tuning.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="outputs">
+      <h2 id="outputs">Planned outputs</h2>
+      <p>The project aims to produce a reusable Unity toolkit, interaction tasks, and paired simulation logs and anonymized participant data. The evaluation will document where virtual users agree with people and where human studies are still needed.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© Ziang Zhao · Updated November 2026</span><span>Original template: <a href="https://html5up.net">HTML5 UP</a> · <a href="conference.html">Reading &amp; conference resources</a></span></footer>
+</body>
+</html>

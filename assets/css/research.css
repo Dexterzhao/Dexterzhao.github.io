@@ -44,6 +44,7 @@ main>.hero{padding-top:36px}
 .button:hover{background:#153c34;color:white}
 .text-link{font-size:16px}
 .research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
+.research-grid>.research-featured{grid-column:1/-1;max-width:none}
 .research-card{display:block;height:100%;padding:24px;border:1px solid var(--rule);border-top:3px solid var(--green);background:var(--wash);color:var(--ink);text-decoration:none}
 .research-card h2{margin-bottom:14px;color:var(--green);font-size:clamp(1.3rem,2vw,1.6rem);line-height:1.25;text-decoration:underline;text-decoration-thickness:1px}
 .research-card p{margin:0;font-size:18px;line-height:1.65}
